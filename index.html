@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>银工云中心</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --color-primary: #4272E1;
+            --color-secondary: #F7B733;
+            --color-light: #F5F7FA;
+            --color-dark: #333333;
+            --color-gray: #6C757D;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+        }
+        body {
+            background-color: #f5f7fa;
+            color: var(--color-dark);
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        /* 头部样式 */
+        header {
+            background: linear-gradient(135deg, var(--color-primary) 0%, #5a8bf0 100%);
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(66, 114, 225, 0.2);
+            position: relative;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        .logo-icon {
+            background-color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .logo-icon i {
+            font-size: 28px;
+            color: var(--color-primary);
+        }
+        .logo-text {
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        .logo-text span {
+            color: var(--color-secondary);
+        }
+        
+        /* 新增：右上角导航按键样式 */
+        .header-nav {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            display: flex;
+            gap: 15px;
+            z-index: 100;
+        }
+        .nav-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            border: 2px solid transparent;
+        }
+        .nav-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+        .nav-btn:active {
+            transform: translateY(0);
+        }
+        .download-btn {
+            background-color: rgba(255, 255, 255, 0.9);
+            color: var(--color-primary);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+        .download-btn:hover {
+            background-color: white;
+            color: var(--color-primary);
+        }
+        .website-btn {
+            background-color: var(--color-secondary);
+            color: white;
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+        .website-btn:hover {
+            background-color: #F8A722;
+            color: white;
+        }
+        
+        .tagline {
+            font-size: 18px;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+        /* 内容区域样式 */
+        .main-content {
+            padding: 60px 0;
+        }
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        .section-title h2 {
+            font-size: 36px;
+            color: var(--color-primary);
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background-color: var(--color-secondary);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+        .section-subtitle {
+            text-align: center;
+            color: var(--color-gray);
+            font-size: 18px;
+            max-width: 700px;
+            margin: 20px auto 0;
+        }
+        /* 支持项目样式 */
+        .support-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        .support-item {
+            background-color: white;
+            border-radius: 16px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #f0f0f0;
+        }
+        .support-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+        }
+        .support-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--color-primary) 0%, #5a8bf0 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            color: white;
+            font-size: 32px;
+        }
+        .support-title {
+            font-size: 22px;
+            color: var(--color-dark);
+            margin-bottom: 15px;
+        }
+        .support-item p {
+            color: var(--color-gray);
+            font-size: 16px;
+            margin-bottom: 25px;
+        }
+        /* 统一功能按钮样式 */
+        .func-btn {
+            background: linear-gradient(to right, #34C759, #2DA44E);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            font-size: 16px;
+            border-radius: 50px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 15px rgba(52, 199, 89, 0.3);
+            margin: 15px auto 0;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-decoration: none;
+        }
+        .func-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(52, 199, 89, 0.4);
+        }
+        /* 通用模态框样式 */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease;
+        }
+        .modal-content {
+            background: white;
+            border-radius: 24px;
+            padding: 50px 40px;
+            max-width: 700px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.4s ease;
+            overflow: hidden;
+        }
+        .close-modal-btn {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font-size: 32px;
+            color: #888;
+            cursor: pointer;
+            transition: color 0.2s;
+            background: none;
+            border: none;
+            z-index: 10;
+        }
+        .close-modal-btn:hover {
+            color: #333;
+        }
+        .modal-title {
+            color: var(--color-primary);
+            font-size: 32px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        .modal-subtitle {
+            color: #666;
+            margin-bottom: 40px;
+            font-size: 18px;
+        }
+        .qr-display-container {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+            margin: 30px 0 40px;
+        }
+        .qr-image-wrapper {
+            position: relative;
+            width: 280px;
+            height: 280px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .qr-image-frame {
+            width: 100%;
+            height: 100%;
+            border-radius: 20px; /* 群聊二维码通常为方形，使用圆角 */
+            background-color: white;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 1px solid #eee;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        /* 官方标识徽章 */
+        .official-badge {
+            background: linear-gradient(135deg, #FF9500, #FF5E3A);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-weight: bold;
+            margin-top: 20px;
+            font-size: 18px;
+            letter-spacing: 1px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 5px 15px rgba(255, 94, 58, 0.3);
+        }
+        .instructions {
+            background: #f8f9ff;
+            padding: 25px;
+            border-radius: 16px;
+            margin-top: 30px;
+            text-align: left;
+            border-left: 5px solid var(--color-primary);
+        }
+        .instructions h4 {
+            color: var(--color-primary);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 20px;
+        }
+        .instructions ol {
+            padding-left: 20px;
+            color: var(--color-gray);
+        }
+        .instructions li {
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        .feature-list {
+            margin-top: 25px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+        .feature-item {
+            background: #f0f7ff;
+            padding: 12px 20px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--color-primary);
+            font-size: 14px;
+            font-weight: 500;
+        }
+        /* 动画 */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        /* 页脚 */
+        footer {
+            background-color: #1a1a2e;
+            color: #aaa;
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 60px;
+        }
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 25px;
+        }
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .footer-links a:hover {
+            color: white;
+        }
+        .copyright {
+            font-size: 14px;
+            color: #777;
+        }
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .header-nav {
+                position: static;
+                justify-content: center;
+                margin-top: 20px;
+                margin-bottom: 10px;
+            }
+            .nav-btn {
+                padding: 8px 16px;
+                font-size: 14px;
+            }
+            .support-grid {
+                grid-template-columns: 1fr;
+            }
+            .section-title h2 {
+                font-size: 28px;
+            }
+            .modal-content {
+                padding: 40px 20px;
+                width: 95%;
+            }
+            .qr-display-container {
+                flex-direction: column;
+            }
+            .qr-image-wrapper {
+                width: 250px;
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 头部 -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-cloud"></i>
+                </div>
+                <div class="logo-text">
+                    银工<span>云</span>中心
+                </div>
+            </div>
+            
+            <!-- 新增右上角导航按键 -->
+            <div class="header-nav">
+                <a href="https://nas.ygydata.com/" class="nav-btn download-btn">
+                    <i class="fas fa-download"></i> 下载中心
+                </a>
+                <a href="http://ygy.mng.mblyun.com/" class="nav-btn website-btn">
+                    <i class="fas fa-globe"></i> 官方网站
+                </a>
+            </div>
+            
+            <p class="tagline">为您提供全面的技术支持与服务，助力企业数字化转型与智能化升级</p>
+        </div>
+    </header>
+
+    <!-- 主要内容区域 -->
+    <div class="container">
+        <div class="main-content">
+            <div class="section-title">
+                <h2>支持与服务</h2>
+                <p class="section-subtitle">我们提供全方位的技术支持和优质服务，确保您获得最佳使用体验</p>
+            </div>
+            <div class="support-grid">
+                <!-- 官方群聊 -->
+                <div class="support-item">
+                    <div class="support-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 class="support-title">官方群聊</h3>
+                    <p>加入官方用户交流群，与其他用户分享经验，获取最新资讯和专属福利</p>
+                    <!-- 修改：为官方群聊按钮添加了ID -->
+                    <button class="func-btn" id="showGroupChatBtn">
+                        <i class="fas fa-qrcode"></i> 查看官方群聊
+                    </button>
+                </div>
+                <!-- 官方小程序 -->
+                <div class="support-item">
+                    <div class="support-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3 class="support-title">官方小程序</h3>
+                    <p>扫描二维码快速访问银工云小程序，随时随地管理您的业务，享受便捷服务</p>
+                    <button class="func-btn" id="showMiniProgramBtn">
+                        <i class="fas fa-qrcode"></i> 查看官方小程序码
+                    </button>
+                </div>
+                <!-- 文档中心 -->
+                <div class="support-item">
+                    <div class="support-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3 class="support-title">文档中心</h3>
+                    <p>详细的产品使用文档、API接口文档和技术指南，帮助您更好地使用银工云产品</p>
+                    <!-- 修改：将按钮改为链接，跳转到文档页面 -->
+                    <a href="文档中心.html" class="func-btn">
+                        <i class="fas fa-book"></i> 查看文档
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 官方群聊二维码模态框 -->
+    <div class="modal-overlay" id="groupChatModal">
+        <div class="modal-content">
+            <button class="close-modal-btn" id="closeGroupChatBtn">&times;</button>
+            <h2 class="modal-title">
+                <i class="fas fa-users"></i> 银工云官方群聊
+            </h2>
+            <p class="modal-subtitle">扫描下方二维码，加入官方用户社群，与伙伴们交流经验、获取支持</p>
+            <div class="official-badge">
+                <i class="fas fa-check-circle"></i> 官方群聊标识
+            </div>
+            <div class="qr-display-container">
+                <div class="qr-image-wrapper">
+                   
+                        <!-- 此处可替换为实际的群聊二维码图片 -->
+                        <img src="C:\Users\23733\OneDrive\图片\企业微信截图_17740571419290.png" width="200" height="280" alt="官方微信群聊二维码">
+                    
+                    <div class="feature-list">
+                        <div class="feature-item">
+                            <i class="fas fa-comments"></i> 用户交流
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-headset"></i> 官方支持
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-bullhorn"></i> 最新资讯
+                        </div>
+                    </div>
+                </div>
+                <div style="max-width: 300px;">
+                    <h3 style="color: var(--color-primary); margin-bottom: 20px; text-align: left;">
+                        <i class="fas fa-star"></i> 群聊特色
+                    </h3>
+                    <ul style="text-align: left; color: var(--color-gray); line-height: 1.8;">
+                        <li><i class="fas fa-check-circle" style="color: #34C759;"></i> 7x24小时用户互助</li>
+                        <li><i class="fas fa-check-circle" style="color: #34C759;"></i> 产品经理定期答疑</li>
+                        <li><i class="fas fa-check-circle" style="color: #34C759;"></i> 最新功能抢先体验</li>
+                        <li><i class="fas fa-check-circle" style="color: #34C759;"></i> 专属活动与福利</li>
+                        <li><i class="fas fa-check-circle" style="color: #34C759;"></i> 问题快速反馈渠道</li>
+                        <li><i class="fas fa-check-circle" style="color: #34C759;"></i> 行业动态分享</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="instructions">
+                <h4><i class="fas fa-mobile-alt"></i> 扫码加群步骤</h4>
+                <ol>
+                    <li>打开手机微信，点击右上角"+"号</li>
+                    <li>选择"扫一扫"功能</li>
+                    <li>将摄像头对准上方群二维码</li>
+                    <li>识别后点击"加入群聊"</li>
+                    <li>入群后请遵守群规，修改备注</li>
+                </ol>
+            </div>
+            <p style="margin-top: 25px; color: #666; font-size: 14px;">
+                <i class="fas fa-exclamation-circle"></i> 温馨提示：该群为银工云唯一官方用户群，入群后请查看群公告。谨防假冒。
+            </p>
+        </div>
+    </div>
+
+    <!-- 官方小程序二维码模态框 (保留原有功能) -->
+    <div class="modal-overlay" id="miniProgramModal">
+        <div class="modal-content">
+            <button class="close-modal-btn" id="closeMiniProgramBtn">&times;</button>
+            <h2 class="modal-title">
+                <i class="fas fa-mobile-alt"></i> 银工云官方小程序
+            </h2>
+            <p class="modal-subtitle">扫描下方二维码，快速访问银工云小程序，随时随地管理您的业务</p>
+            <div class="official-badge">
+                <i class="fas fa-check-circle"></i> 官方小程序标识
+            </div>
+            <div class="qr-display-container">
+                <div class="qr-image-wrapper">
+                
+                        <!-- 此处为原有小程序二维码图片 -->
+                        <img src="C:\Users\23733\Pictures\企业微信截图_17740597817877.png" width="200" height="280" alt="银工云官方小程序码">
+                    
+                    <div class="feature-list">
+                        <div class="feature-item">
+                            <i class="fas fa-bolt"></i> 快速访问
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-shield-alt"></i> 安全可靠
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-sync-alt"></i> 实时同步
+                        </div>
+                    </div>
+                </div>
+                <div style="max-width: 300px;">
+                    <h3 style="color: var(--color-primary); margin-bottom: 20px; text-align: left;">
+                        <i class="fas fa-star"></i> 小程序特色功能
+                    </h3>
+                    <ul style="text-align: left; color: var(--color-gray); line-height: 1.8;">
+                        <li><i class="fas fa-check-circle" style="color: #34C759;"></i> 移动端业务管理</li>
+                        <li><i class="fas fa-check-circle" style="color: #34C759;"></i> 实时数据查看</li>
+                        <li><i class="fas fa-check-circle" style="color: #34C759;"></i> 快速审批流程</li>
+                        <li><i class="fas fa-check-circle" style="color: #34C759;"></i> 消息实时推送</li>
+                        <li><i class="fas fa-check-circle" style="color: #34C759;"></i> 扫码快速登录</li>
+                        <li><i class="fas fa-check-circle" style="color: #34C759;"></i> 个性化设置</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="instructions">
+                <h4><i class="fas fa-mobile-alt"></i> 使用小程序码步骤</h4>
+                <ol>
+                    <li>打开手机微信，点击右上角"+"号</li>
+                    <li>选择"扫一扫"功能</li>
+                    <li>将摄像头对准上方小程序码</li>
+                    <li>识别后点击进入银工云小程序</li>
+                    <li>首次使用可能需要授权登录</li>
+                </ol>
+            </div>
+            <p style="margin-top: 25px; color: #666; font-size: 14px;">
+                <i class="fas fa-exclamation-circle"></i> 温馨提示：此小程序码长期有效，请妥善保存。如有疑问，请联系技术支持。
+            </p>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#">关于我们</a>
+                <a href="#">隐私政策</a>
+                <a href="#">服务条款</a>
+                <a href="#">联系我们</a>
+                <a href="#">常见问题</a>
+            </div>
+            <p class="copyright">银工云中心 版权所有 保留所有权利</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- 官方群聊功能交互逻辑 ---
+        const showGroupChatBtn = document.getElementById('showGroupChatBtn');
+        const closeGroupChatBtn = document.getElementById('closeGroupChatBtn');
+        const groupChatModal = document.getElementById('groupChatModal');
+        
+        if (showGroupChatBtn) {
+            showGroupChatBtn.addEventListener('click', () => {
+                groupChatModal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            });
+        }
+        if (closeGroupChatBtn) {
+            closeGroupChatBtn.addEventListener('click', () => {
+                groupChatModal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            });
+        }
+        if (groupChatModal) {
+            groupChatModal.addEventListener('click', (e) => {
+                if (e.target === groupChatModal) {
+                    groupChatModal.style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                }
+            });
+        }
+
+        // --- 官方小程序功能交互逻辑 (保留原有逻辑) ---
+        const showMiniProgramBtn = document.getElementById('showMiniProgramBtn');
+        const closeMiniProgramBtn = document.getElementById('closeMiniProgramBtn');
+        const miniProgramModal = document.getElementById('miniProgramModal');
+        
+        if (showMiniProgramBtn) {
+            showMiniProgramBtn.addEventListener('click', () => {
+                miniProgramModal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            });
+        }
+        if (closeMiniProgramBtn) {
+            closeMiniProgramBtn.addEventListener('click', () => {
+                miniProgramModal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            });
+        }
+        if (miniProgramModal) {
+            miniProgramModal.addEventListener('click', (e) => {
+                if (e.target === miniProgramModal) {
+                    miniProgramModal.style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                }
+            });
+        }
+
+        // --- 通用交互逻辑 ---
+        // 按ESC键关闭当前打开的模态框
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (groupChatModal.style.display === 'flex') {
+                    groupChatModal.style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                }
+                if (miniProgramModal.style.display === 'flex') {
+                    miniProgramModal.style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                }
+            }
+        });
+
+        // 为所有功能按钮添加悬停效果
+        document.querySelectorAll('.func-btn').forEach(btn => {
+            btn.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-3px)';
+                this.style.boxShadow = '0 8px 20px rgba(52, 199, 89, 0.4)';
+            });
+            btn.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+                this.style.boxShadow = '0 6px 15px rgba(52, 199, 89, 0.3)';
+            });
+        });
+    </script>
+</body>
+</html>

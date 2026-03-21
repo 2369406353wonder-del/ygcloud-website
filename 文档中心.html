@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>银工云文档中心 - 镜像安装与配置指南</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --color-primary: #4272E1;
+            --color-secondary: #F7B733;
+            --color-light: #F5F7FA;
+            --color-dark: #333333;
+            --color-gray: #6C757D;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+        }
+        body {
+            background-color: #f5f7fa;
+            color: var(--color-dark);
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        /* 头部样式 */
+        header {
+            background: linear-gradient(135deg, var(--color-primary) 0%, #5a8bf0 100%);
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(66, 114, 225, 0.2);
+            position: relative;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        .logo-icon {
+            background-color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .logo-icon i {
+            font-size: 28px;
+            color: var(--color-primary);
+        }
+        .logo-text {
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        .logo-text span {
+            color: var(--color-secondary);
+        }
+        
+        /* 右上角导航按键样式 */
+        .header-nav {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            display: flex;
+            gap: 15px;
+            z-index: 100;
+        }
+        .nav-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            border: 2px solid transparent;
+        }
+        .nav-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+        .nav-btn:active {
+            transform: translateY(0);
+        }
+        .download-btn {
+            background-color: rgba(255, 255, 255, 0.9);
+            color: var(--color-primary);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+        .download-btn:hover {
+            background-color: white;
+            color: var(--color-primary);
+        }
+        .website-btn {
+            background-color: var(--color-secondary);
+            color: white;
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+        .website-btn:hover {
+            background-color: #F8A722;
+            color: white;
+        }
+        
+        .tagline {
+            font-size: 18px;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+        
+        /* 返回按钮 */
+        .back-btn {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            z-index: 100;
+        }
+        .back-btn a {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            background-color: rgba(255, 255, 255, 0.9);
+            color: var(--color-primary);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        .back-btn a:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            background-color: white;
+        }
+        
+        /* 文档内容区域样式 */
+        .document-content {
+            background-color: white;
+            border-radius: 16px;
+            padding: 50px;
+            margin: 40px auto;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            max-width: 1000px;
+        }
+        
+        .document-title {
+            color: var(--color-primary);
+            font-size: 36px;
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid var(--color-secondary);
+        }
+        
+        .document-section {
+            margin-bottom: 40px;
+        }
+        
+        .section-title {
+            color: var(--color-primary);
+            font-size: 24px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .subsection-title {
+            color: var(--color-dark);
+            font-size: 20px;
+            margin: 25px 0 15px 0;
+        }
+        
+        .content-text {
+            color: var(--color-dark);
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+        
+        .content-list {
+            margin-left: 30px;
+            margin-bottom: 20px;
+        }
+        
+        .content-list li {
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px 15px;
+            text-align: left;
+        }
+        
+        th {
+            background-color: var(--color-primary);
+            color: white;
+            font-weight: 600;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        tr:hover {
+            background-color: #f1f7ff;
+        }
+        
+        .note {
+            background-color: #fff8e1;
+            border-left: 4px solid var(--color-secondary);
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .warning {
+            background-color: #ffebee;
+            border-left: 4px solid #f44336;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .tip {
+            background-color: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        code {
+            background-color: #f5f5f5;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+        }
+        
+        /* 页脚 */
+        footer {
+            background-color: #1a1a2e;
+            color: #aaa;
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 60px;
+        }
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 25px;
+        }
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .footer-links a:hover {
+            color: white;
+        }
+        .copyright {
+            font-size: 14px;
+            color: #777;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .header-nav, .back-btn {
+                position: static;
+                justify-content: center;
+                margin-top: 20px;
+                margin-bottom: 10px;
+            }
+            .back-btn {
+                margin-bottom: 20px;
+            }
+            .nav-btn, .back-btn a {
+                padding: 8px 16px;
+                font-size: 14px;
+            }
+            .document-content {
+                padding: 30px 20px;
+            }
+            .document-title {
+                font-size: 28px;
+            }
+            .section-title {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 头部 -->
+    <header>
+        <div class="container">
+            <div class="back-btn">
+                <a href="银工云.html">
+                    <i class="fas fa-arrow-left"></i> 返回主页面
+                </a>
+            </div>
+            
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-book"></i>
+                </div>
+                <div class="logo-text">
+                    银工<span>云</span>文档中心
+                </div>
+            </div>
+            
+            <!-- 右上角导航按键 -->
+            <div class="header-nav">
+                <a href="https://nas.ygydata.com/" class="nav-btn download-btn">
+                    <i class="fas fa-download"></i> 下载中心
+                </a>
+                <a href="http://ygy.mng.mblyun.com/" class="nav-btn website-btn">
+                    <i class="fas fa-globe"></i> 官方网站
+                </a>
+            </div>
+            
+            <p class="tagline">镜像安装与配置指南 - 详细的产品使用文档、API接口文档和技术指南</p>
+        </div>
+    </header>
+
+    <!-- 文档内容区域 -->
+    <div class="container">
+        <div class="document-content">
+            <h1 class="document-title">镜像安装与配置指南</h1>
+            
+            <div class="document-section">
+                <h2 class="section-title">一、镜像安装前置说明</h2>
+                
+                <ul class="content-list">
+                    <li><strong>16G的U盘*2</strong>，用于制作u启动。</li>
+                    <li><strong>硬盘:</strong> 240G SSD盘*1(系统盘)，1T SSD盘*2(数据盘)[满足业务容量要求即可]。</li>
+                    <li>若有多条线路需准备: 一台带有vlan功能的交换机(单机总上行带宽≥1G，交换机/软路由/服务器请购买带有万兆口的设备)至少2张以上网卡(推荐1张万兆网卡+1张千兆网卡)、以及若干网线。</li>
+                </ul>
+                
+                <div class="subsection-title">硬件配置:</div>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>系统盘 SSD</th>
+                            <th>数据盘 SSD</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>≥240G</td>
+                            <td>≥2T</td>
+                        </tr>
+                        <tr>
+                            <td>≥240G</td>
+                            <td>≥3T</td>
+                        </tr>
+                        <tr>
+                            <td>≥240G</td>
+                            <td>≥3T</td>
+                        </tr>
+                        <tr>
+                            <td>≥240G</td>
+                            <td>≥5T</td>
+                        </tr>
+                        <tr>
+                            <td>≥240G</td>
+                            <td>≥6T</td>
+                        </tr>
+                        <tr>
+                            <td>≥240G</td>
+                            <td>≥8T</td>
+                        </tr>
+                        <tr>
+                            <td>≥240G</td>
+                            <td>≥10T</td>
+                        </tr>
+                        <tr>
+                            <td>≥240G</td>
+                            <td>≥15T</td>
+                        </tr>
+                        <tr>
+                            <td>≥240G</td>
+                            <td>≥16T</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="note">
+                    <p><strong>注意:</strong></p>
+                    <ul>
+                        <li>8.01G-10G ≥ 4825</li>
+                        <li>单机总线路数 ≤ 60条，单线上行一致，否则按最小线路跑。</li>
+                        <li>数据盘: SSD，单盘容量 ≥ 500G，4K随机读iops ≥ 30000。</li>
+                        <li>系统盘: 读IOPS ≥ 15000，写IOPS ≥ 10000(需要系统盘读写，若240G的iops不达标，可尝试换更大容量的盘)。</li>
+                        <li>网卡: 队列数需 ≥ 8，符合要求的网卡型号 >></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="document-section">
+                <h2 class="section-title">二、安装系统</h2>
+                
+                <div class="subsection-title">1、下载镜像</div>
+                <p class="content-text">下载通用业务ISO镜像: <a href="https://nas.ygydata.com/" target="_blank" style="color: var(--color-primary);">www.onethingcloud.com/downl</a></p>
+                
+                <div class="subsection-title">2、制作启动U盘</div>
+                
+                <div class="subsection-title">步骤A: 下载Rufus工具</div>
+                <p class="content-text">点击下方文件下载</p>
+                <ul class="content-list">
+                    <li><a href="https://down.ygydata.com/d/rufus-4.5.exe" style="color: var(--color-primary);">rufus-4.5.exe</a> </li>
+                </ul>
+                
+                <div class="subsection-title">步骤B: 请将U盘插入到PC后运行Rufus工具，再按下列步骤操作</div>
+                <ol class="content-list">
+                    <li>引导类型点击"选择"下载好的iso镜像文件。</li>
+                    <li>分区类型传统Legacy的选"MBR"、UEFI模式则选"GPT"。</li>
+                    <li>簇大小默认8192或16k均可。</li>
+                    <li>点击开始制作。</li>
+                    <li>选"以ISO镜像模式写入"。</li>
+                    <li>请务必确保U盘的数据已备份或者无用,才点击"确定",数据一经删除无法恢复。</li>
+                    <li>开始制作过程约耗时3分钟左右，读条完成后显示"准备就绪"即可。</li>
+                     <img src="https://saas.bk-cdn01.com/t/428a9f10-9b8e-465d-99f6-59a74b796ed0/u/cf069c06-6bf8-4d5b-b296-f7889d05316e/1721297896003/image.png" width="700"height="400">
+                </ol>
+                
+                <div class="subsection-title">3、开机并设置BIOS内容</div>
+                
+                <div class="subsection-title">3.1 设置U盘启动项及引导模式(Legacy或UEFI)</div>
+                <p class="content-text">设备通电接入U盘，在开机时按F2进入BIOS设置。注意，不同电脑型号进入BIOS的方式各有差异,一般开机屏幕上会有提示,常见的按键如 F2,F12,ESC,Enter,Delete等,如果不清楚,可百度搜索自己型号的电脑如何进入BIOS。</p>
+                
+                <div class="tip">
+                    <p><strong>请注意:</strong> 新版ISO镜像已支持Legacy(MBR)或UEFI模式方式,如果PC主板是比较旧的，建议优先将启动模式调整为Legacy模式或者Legacy兼容模式。若Legacy安装不成功的，也可以尝试切换UEFI安装。</p>
+                    <img src="https://saas.bk-cdn01.com/t/428a9f10-9b8e-465d-99f6-59a74b796ed0/u/cf069c06-6bf8-4d5b-b296-f7889d05316e/1721308938822/image.png" width="700"height="400">
+                    <img src="https://saas.bk-cdn01.com/t/428a9f10-9b8e-465d-99f6-59a74b796ed0/u/cf069c06-6bf8-4d5b-b296-f7889d05316e/1720176082487/image.png" width="700"height="400">
+                  </div>
+                
+                <div class="subsection-title">3.2 设置CPU高性能</div>
+                <p class="content-text">依次选择[Advanced]-[Performance Config]-[Power Policy]-[Performance]-F10保存退出</p>
+                <img src="https://saas.bk-cdn01.com/t/428a9f10-9b8e-465d-99f6-59a74b796ed0/u/cf069c06-6bf8-4d5b-b296-f7889d05316e/1720710690864/image.png" width="700"height="400">
+                <img src="https://saas.bk-cdn01.com/t/428a9f10-9b8e-465d-99f6-59a74b796ed0/u/cf069c06-6bf8-4d5b-b296-f7889d05316e/1720710756782/image.png" width="700"height="400">
+                <div class="subsection-title">4、进入镜像安装步骤</div>
+                
+                <div class="subsection-title">4.1 开始选择镜像安装</div>
+                <p class="content-text">BIOS设置完成会重启，设备进入ISO镜像安装页面，使用方向键(上下键)选择第一项(默认)开始安装(Legacy和UEFI界面有些许不同)。</p>
+                <img src="https://saas.bk-cdn01.com/t/428a9f10-9b8e-465d-99f6-59a74b796ed0/u/cf069c06-6bf8-4d5b-b296-f7889d05316e/1721191178469/FEDAECE2-D21E-497e-BB74-09A10D2B87FB.png"width="700"height="400" alt="">
+                <img src="https://saas.bk-cdn01.com/t/428a9f10-9b8e-465d-99f6-59a74b796ed0/u/8b7b9208-6610-487b-a0f4-b832d9489a5f/1611304211086"width="700"height="400" alt="">
+                
+                <div class="subsection-title">4.2 选择系统盘后开始安装</div>
+                <p class="content-text">此处会列出全部磁盘，请选择并输入磁盘名前面编号(例如0)按下回车键，开始安装。</p>
+                
+                <div class="warning">
+                    <p><strong>[!!请注意!!]</strong></p>
+                    <ul>
+                        <li>系统盘需 ≥ 50GB(推荐用240G或512G的磁盘单独做系统)。</li>
+                        <li>系统盘可用容量 ≥ 250G才会提示是否缓存选项，推荐输入n不允许缓存。</li>
+                        <li>系统盘可用容量小于250G，是自动设置不允许缓存的，因此会直接进入安装步骤，属于正常现象。</li>
+                        <li><strong>注:</strong> 安装系统会格式化所有硬盘，一旦格式化将无法恢复其中的数据，若磁盘内有需要保留的资料，请提前备份好再接入。</li>
+                    </ul>
+                </div>
+                <img src="https://saas.bk-cdn01.com/t/428a9f10-9b8e-465d-99f6-59a74b796ed0/u/cf069c06-6bf8-4d5b-b296-f7889d05316e/1717411295880/2455e4662771f9b6cf06de62779363bd.png" width="700"height="400">
+                <p class="content-text">开始安装系统到磁盘，安装时间与硬件配置相关，可能需要几分钟到半个小时，请耐心等待，期间不要关闭电源。</p>
+                <img src="https://saas.bk-cdn01.com/t/428a9f10-9b8e-465d-99f6-59a74b796ed0/u/8b7b9208-6610-487b-a0f4-b832d9489a5f/1611304215566" width="700"height="400">
+                <img src="https://saas.bk-cdn01.com/t/428a9f10-9b8e-465d-99f6-59a74b796ed0/u/cf069c06-6bf8-4d5b-b296-f7889d05316e/1715309761717/4%E8%AE%BE%E5%A4%87%E9%87%8D%E5%90%AF.png" width="700"height="400">
+                
+                <div class="subsection-title">5、安装完成，开机进入向导模式</div>
+                
+                <div class="subsection-title">5.1 配置管理网卡/单线上网模式</div>
+                <p class="content-text">支持动态获取、静态IP、单线拨号等方式，请按自身网络需要选择单线/管理网卡模式。</p>
+                <img src="https://saas.bk-cdn01.com/t/428a9f10-9b8e-465d-99f6-59a74b796ed0/u/cf069c06-6bf8-4d5b-b296-f7889d05316e/1721310070454/image.png" width="700"height="400">
+
+                <p class="content-text"><strong>注意:</strong> 选择网口前，要确保该网口已接入可通外网的线路;配置完成后会测ping，若网络不通则会重新返回配置网卡页面。</p>
+                <img src="https://saas.bk-cdn01.com/t/428a9f10-9b8e-465d-99f6-59a74b796ed0/u/cf069c06-6bf8-4d5b-b296-f7889d05316e/1715309861977/6%E7%AE%A1%E7%90%86%E5%8F%A3%E6%B5%8Bping.png" width="700"height="400">
+                
+                <div class="subsection-title">5.2 激活与绑定</div>
+                <p class="content-text">新设备请选第一项"激活设备"，系统会自动激活及扫码绑定;若想使用旧的激活码，请选第二项"迁移设备"，扫码后选择需要使用哪个旧的激活码即可。</p>
+                <img src="https://saas.bk-cdn01.com/t/428a9f10-9b8e-465d-99f6-59a74b796ed0/u/cf069c06-6bf8-4d5b-b296-f7889d05316e/1760520045369/image.png" width="700"height="400">
+                
+                <div class="subsection-title">5.3 进入小黑屏</div>
+                <p class="content-text">显示"小黑屏"页面即代表安装完成啦。</p>
+                <p class="content-text"><strong>[小黑屏常用功能]</strong> 输入序号并按回车键，操作对应选项:</p>
+                <ul class="content-list">
+                    <li><strong>输入1(列出所有网卡):</strong> 可以看到管理口IP或网卡状态。</li>
+                    <li><strong>输入2(配置网卡):</strong> 常用于变更单线直连或管理口上网方式，例如本身是dhcp获取，现在想换成静态。</li>
+                    <li><strong>输入3(拨号设置):</strong> 配置单线直连拨号上网。</li>
+                    <li><strong>[!]请注意!!]</strong> 若是通过交换机或多个网卡连接光猫的多线组网模式，需要通过E030本地页导入其余线路，而不是在这里把每个网口都配置一次!</li>
+                    <li><strong>输入4并按回车键(PING):</strong> 测试管理线是否能正常通外网。</li>
+                </ul>
+            </div>
+            
+            <div class="document-section">
+                <h2 class="section-title">三、配置网络</h2>
+                
+                <div class="subsection-title">1) 单线直连</div>
+                <p class="content-text">单线直连的在上面的向导模式中已经完成，无需再另外配置;若是需要更换，例如原DHCP想换成静态IP，则按教程指引在小黑屏上配置。</p>
+               
+                
+                <div class="subsection-title">2) 多线组网(只要是2条或以上就要配管理线)</div>
+                <p class="content-text">须在向导模式中配好管理线，再通过页面导入其余业务线路信息，不要在小黑屏直接配置多线。</p>
+                <p class="content-text">一定要软路由模式的，可参考以下教程;注意看业务要求，是否支持软路由。</p>
+            </div>
+            
+            <div class="tip">
+                <p><strong>温馨提示:</strong> 本文档会持续更新，如有任何疑问或遇到问题，请通过官方群聊或技术支持渠道联系我们。</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="银工云.html">返回首页</a>
+                <a href="#">关于我们</a>
+                <a href="#">隐私政策</a>
+                <a href="#">服务条款</a>
+                <a href="#">联系我们</a>
+                <a href="#">常见问题</a>
+            </div>
+            <p class="copyright">银工云文档中心 版权所有 保留所有权利 | 最后更新: 2023年10月</p>
+        </div>
+    </footer>
+</body>
+</html>
