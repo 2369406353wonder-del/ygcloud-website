@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CPU高性能模式开启指南 - 银工云文档中心</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --color-primary: #4272E1;
+            --color-secondary: #F7B733;
+            --color-light: #F5F7FA;
+            --color-dark: #333333;
+            --color-gray: #6C757D;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+        }
+        body {
+            background-color: #f5f7fa;
+            color: var(--color-dark);
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        /* 头部样式 */
+        header {
+            background: linear-gradient(135deg, var(--color-primary) 0%, #5a8bf0 100%);
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(66, 114, 225, 0.2);
+            position: relative;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        .logo-icon {
+            background-color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .logo-icon i {
+            font-size: 28px;
+            color: var(--color-primary);
+        }
+        .logo-text {
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        .logo-text span {
+            color: var(--color-secondary);
+        }
+        
+        /* 右上角导航按键样式 */
+        .header-nav {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            display: flex;
+            gap: 15px;
+            z-index: 100;
+        }
+        .nav-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            border: 2px solid transparent;
+        }
+        .nav-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+        .nav-btn:active {
+            transform: translateY(0);
+        }
+        .download-btn {
+            background-color: rgba(255, 255, 255, 0.9);
+            color: var(--color-primary);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+        .download-btn:hover {
+            background-color: white;
+            color: var(--color-primary);
+        }
+        .website-btn {
+            background-color: var(--color-secondary);
+            color: white;
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+        .website-btn:hover {
+            background-color: #F8A722;
+            color: white;
+        }
+        
+        .tagline {
+            font-size: 18px;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+        
+        /* 返回按钮 */
+        .back-btn {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            z-index: 100;
+        }
+        .back-btn a {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            background-color: rgba(255, 255, 255, 0.9);
+            color: var(--color-primary);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        .back-btn a:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            background-color: white;
+        }
+        
+        /* 左侧导航栏样式 */
+        .doc-nav-sidebar {
+            position: fixed;
+            left: 20px;
+            top: 150px;
+            width: 260px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+            z-index: 90;
+            padding: 20px 0;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+        .doc-nav-sidebar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .doc-nav-sidebar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        .doc-nav-sidebar::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 10px;
+        }
+        .nav-sidebar-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--color-primary);
+            padding: 0 20px 15px 20px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #eee;
+        }
+        .nav-quick-jump {
+            padding: 15px 20px 5px 20px;
+        }
+        .nav-quick-jump-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--color-dark);
+            margin-bottom: 10px;
+        }
+        .nav-quick-jump a {
+            display: block;
+            padding: 8px 15px;
+            margin-bottom: 8px;
+            background-color: #f0f7ff;
+            border-radius: 6px;
+            text-decoration: none;
+            color: var(--color-primary);
+            font-size: 14px;
+            transition: all 0.2s ease;
+        }
+        .nav-quick-jump a:hover {
+            background-color: #e1f0ff;
+            transform: translateX(5px);
+        }
+        
+        /* 文档内容区域样式 */
+        .document-content {
+            background-color: white;
+            border-radius: 16px;
+            padding: 50px;
+            margin: 40px auto 40px 300px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            max-width: 1000px;
+        }
+        
+        .document-title {
+            color: var(--color-primary);
+            font-size: 36px;
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid var(--color-secondary);
+        }
+        
+        .document-section {
+            margin-bottom: 50px;
+        }
+        
+        .section-title {
+            color: var(--color-primary);
+            font-size: 28px;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
+        }
+        
+        .subsection-title {
+            color: var(--color-dark);
+            font-size: 22px;
+            margin: 30px 0 20px 0;
+        }
+        
+        .content-text {
+            color: var(--color-dark);
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        
+        .content-list {
+            margin-left: 30px;
+            margin-bottom: 25px;
+        }
+        
+        .content-list li {
+            margin-bottom: 12px;
+            line-height: 1.7;
+        }
+        
+        .step-list {
+            margin-left: 20px;
+            margin-bottom: 25px;
+        }
+        
+        .step-list li {
+            margin-bottom: 15px;
+            line-height: 1.7;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px 15px;
+            text-align: left;
+        }
+        
+        th {
+            background-color: var(--color-primary);
+            color: white;
+            font-weight: 600;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        tr:hover {
+            background-color: #f1f7ff;
+        }
+        
+        .note {
+            background-color: #fff8e1;
+            border-left: 4px solid var(--color-secondary);
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .warning {
+            background-color: #ffebee;
+            border-left: 4px solid #f44336;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .tip {
+            background-color: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .bios-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin: 20px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border: 1px solid #eee;
+        }
+        
+        .server-section {
+            background-color: #f9fafb;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            border-left: 5px solid var(--color-primary);
+        }
+        
+        /* 页脚 */
+        footer {
+            background-color: #1a1a2e;
+            color: #aaa;
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 60px;
+        }
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 25px;
+        }
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .footer-links a:hover {
+            color: white;
+        }
+        .copyright {
+            font-size: 14px;
+            color: #777;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 1200px) {
+            .doc-nav-sidebar {
+                position: relative;
+                left: 0;
+                top: 0;
+                width: 100%;
+                max-height: none;
+                margin-bottom: 30px;
+            }
+            .document-content {
+                margin-left: 20px;
+                margin-right: 20px;
+            }
+        }
+        @media (max-width: 768px) {
+            .header-nav, .back-btn {
+                position: static;
+                justify-content: center;
+                margin-top: 20px;
+                margin-bottom: 10px;
+            }
+            .back-btn {
+                margin-bottom: 20px;
+            }
+            .nav-btn, .back-btn a {
+                padding: 8px 16px;
+                font-size: 14px;
+            }
+            .document-content {
+                padding: 30px 20px;
+                margin: 20px;
+            }
+            .document-title {
+                font-size: 28px;
+            }
+            .section-title {
+                font-size: 22px;
+            }
+            .server-section {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 头部 -->
+    <header>
+        <div class="container">
+            <div class="back-btn">
+                <a href="index.html">
+                    <i class="fas fa-arrow-left"></i> 返回文档中心
+                </a>
+            </div>
+            
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-tachometer-alt"></i>
+                </div>
+                <div class="logo-text">
+                    CPU<span>高性能</span>模式指南
+                </div>
+            </div>
+            
+            <!-- 右上角导航按键 -->
+            <div class="header-nav">
+                <a href="https://nas.ygydata.com/" class="nav-btn download-btn">
+                    <i class="fas fa-download"></i> 下载中心
+                </a>
+                <a href="http://ygy.mng.mblyun.com/" class="nav-btn website-btn">
+                    <i class="fas fa-globe"></i> 官方网站
+                </a>
+            </div>
+            
+            <p class="tagline">服务器CPU高性能模式开启指南 - 华为、戴尔、浪潮、宝德等品牌服务器BIOS设置方法</p>
+        </div>
+    </header>
+
+    <!-- 左侧导航栏 -->
+    <nav class="doc-nav-sidebar">
+        <div class="nav-sidebar-title">快速导航</div>
+        
+        <div class="nav-quick-jump">
+            <div class="nav-quick-jump-title">服务器品牌</div>
+            <a href="#huawei">华为服务器</a>
+            <a href="#dell">戴尔服务器</a>
+            <a href="#inspur">浪潮服务器</a>
+            <a href="#powerleader">宝德服务器</a>
+        </div>
+        
+        <div class="nav-quick-jump">
+            <div class="nav-quick-jump-title">相关文档</div>
+            <a href="文档中心.html">返回主文档</a>
+            <a href="虚拟机-VMware使用指南.html">虚拟机使用指南</a>
+            <a href="磁盘格式化.html">磁盘格式化方法</a>
+        </div>
+    </nav>
+
+    <!-- 文档内容区域 -->
+    <div class="container">
+        <div class="document-content">
+            <h1 class="document-title">CPU高性能模式开启指南</h1>
+            
+            <div class="tip">
+                <p><strong>重要提示：</strong>开启CPU高性能模式可以提高服务器计算性能，但可能会增加功耗和发热。请根据实际业务需求进行设置，并确保服务器散热系统正常工作。</p>
+            </div>
+            
+            <div class="document-section">
+                <h2 class="section-title">概述</h2>
+                <p class="content-text">CPU高性能模式是服务器BIOS中的一种电源管理设置，通过调整CPU的工作频率和功耗策略，使CPU以更高性能运行。本指南详细介绍了华为、戴尔、浪潮、宝德等主流品牌服务器开启CPU高性能模式的具体步骤。</p>
+                
+                <div class="note">
+                    <p><strong>操作前请注意：</strong></p>
+                    <ul class="content-list">
+                        <li>进入BIOS设置可能需要重启服务器，请确保在业务低峰期操作</li>
+                        <li>不同服务器型号的BIOS界面可能略有差异，但设置路径基本一致</li>
+                        <li>设置完成后需要保存并重启服务器才能生效</li>
+                        <li>建议在操作前记录当前的BIOS设置，以便需要时恢复</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="document-section">
+                <h2 class="section-title" id="huawei">一、华为服务器</h2>
+                
+                <div class="server-section">
+                    <div class="subsection-title">操作步骤</div>
+                    
+                    <ol class="step-list">
+                        <li><strong>进入BIOS：</strong>开机自检完成的界面，按DEL键进入BIOS设置。</li>
+                        <li><strong>导航到性能设置：</strong>依次选择 <code>Advanced</code> → <code>[Performance Config]</code>。</li>
+                        <li><strong>设置电源策略：</strong>依次选择 <code>[Power Policy]</code> → <code>[Performance]</code>。</li>
+                        <li><strong>保存退出：</strong>按F10键保存退出并重启服务器。</li>
+                    </ol>
+                    
+                    <div class="subsection-title">BIOS设置示意图</div>
+                    <p class="content-text">以下是华为服务器BIOS中设置CPU高性能模式的典型界面路径：</p>
+                    
+                    <div class="note">
+                        <p><strong>BIOS路径示例：</strong></p>
+                        <p>Advanced → Performance Config → Power Policy → [Performance]</p>
+                    </div>
+                    
+                    <img src="https://saas.bk-cdn01.com/t/428a9f10-9b8e-465d-99f6-59a74b796ed0/u/cf069c06-6bf8-4d5b-b296-f7889d05316e/1721308938822/image.png" alt="华为服务器BIOS性能设置界面" class="bios-image">
+                </div>
+            </div>
+            
+            <div class="document-section">
+                <h2 class="section-title" id="dell">二、戴尔服务器</h2>
+                
+                <div class="server-section">
+                    <div class="subsection-title">操作步骤</div>
+                    
+                    <ol class="step-list">
+                        <li><strong>进入BIOS：</strong>开机时按DEL或F12键进入BIOS设置界面。</li>
+                        <li><strong>选择系统BIOS：</strong>在主界面选择 <code>System BIOS</code>。</li>
+                        <li><strong>进入系统配置文件设置：</strong>选择 <code>System Profile Settings</code>。</li>
+                        <li><strong>设置性能模式：</strong>在 <code>System Profile</code> 下拉框中选择 <code>Performance</code>。</li>
+                        <li><strong>保存退出：</strong>按F10键保存退出并重启服务器。</li>
+                    </ol>
+                    
+                    <div class="subsection-title">BIOS设置示意图</div>
+                    <p class="content-text">戴尔服务器System Profile设置位置示意图：</p>
+                    
+                    <div class="note">
+                        <p><strong>BIOS路径示例：</strong></p>
+                        <p>System BIOS → System Profile Settings → System Profile → [Performance]</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="document-section">
+                <h2 class="section-title" id="inspur">三、浪潮服务器</h2>
+                
+                <div class="server-section">
+                    <div class="subsection-title">操作步骤</div>
+                    
+                    <ol class="step-list">
+                        <li><strong>进入BIOS：</strong>开机时按DEL或F12键进入BIOS设置界面。</li>
+                        <li><strong>选择芯片组设置：</strong>选择 <code>Chipset</code> → <code>Advanced Power Management Configuration</code>。</li>
+                        <li><strong>进入能源性能调节：</strong>选择 <code>Energy Performance Tunning</code>。</li>
+                        <li><strong>设置性能偏好：</strong>将 <code>Energy Performance BIAS</code> 设置为 <code>Performance</code>。</li>
+                        <li><strong>保存退出：</strong>按F10键保存退出并重启服务器。</li>
+                    </ol>
+                    
+                    <div class="subsection-title">BIOS设置表示例</div>
+                    <p class="content-text">浪潮服务器Advanced Power Management Configuration中的相关设置：</p>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>设置项</th>
+                                <th>路径</th>
+                                <th>推荐值</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Power Technology</td>
+                                <td>Advanced Power Management Configuration</td>
+                                <td>Custom</td>
+                            </tr>
+                            <tr>
+                                <td>Energy Performance Tuning</td>
+                                <td>Advanced Power Management Configuration</td>
+                                <td>Enabled</td>
+                            </tr>
+                            <tr>
+                                <td>Energy Performance BIAS setting</td>
+                                <td>Advanced Power Management Configuration</td>
+                                <td><strong>Performance</strong></td>
+                            </tr>
+                            <tr>
+                                <td>Energy Efficient Turbo</td>
+                                <td>Advanced Power Management Configuration</td>
+                                <td>Enabled</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <div class="note">
+                        <p><strong>BIOS路径示例：</strong></p>
+                        <p>Chipset → Advanced Power Management Configuration → Energy Performance BIAS setting → [Performance]</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="document-section">
+                <h2 class="section-title" id="powerleader">四、宝德服务器</h2>
+                
+                <div class="server-section">
+                    <div class="subsection-title">操作步骤</div>
+                    
+                    <ol class="step-list">
+                        <li><strong>进入BIOS：</strong>开机时按下Delete或F2键进入BIOS界面。</li>
+                        <li><strong>选择高级设置：</strong>选择 <code>Advanced</code> → <code>CPU configuration</code>。</li>
+                        <li><strong>进入高级电源管理：</strong>选择 <code>Advanced Power management Configuration</code>。</li>
+                        <li><strong>设置性能偏好：</strong>在 <code>Energy Performance BIAS setting</code> 下拉框中选择 <code>Performance</code>。</li>
+                        <li><strong>保存退出：</strong>按F10键保存退出并重启服务器。</li>
+                    </ol>
+                    
+                    <div class="subsection-title">CPU配置表示例</div>
+                    <p class="content-text">宝德服务器CPU Configuration中的相关设置参数：</p>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>设置项</th>
+                                <th>值</th>
+                                <th>说明</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Processor Max Ratio</td>
+                                <td>18H</td>
+                                <td>处理器最大倍频</td>
+                            </tr>
+                            <tr>
+                                <td>Processor Min Ratio</td>
+                                <td>0CH</td>
+                                <td>处理器最小倍频</td>
+                            </tr>
+                            <tr>
+                                <td>Hyper-Threading(ALL)</td>
+                                <td>[Enable]</td>
+                                <td>启用超线程</td>
+                            </tr>
+                            <tr>
+                                <td>Intel Virtualization Technology</td>
+                                <td>[Enable]</td>
+                                <td>启用虚拟化技术</td>
+                            </tr>
+                            <tr>
+                                <td>Advanced Power Management Configuration</td>
+                                <td></td>
+                                <td>高级电源管理配置</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <div class="subsection-title">电源管理配置表示例</div>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>设置项</th>
+                                <th>路径</th>
+                                <th>值</th>
+                                <th>说明</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Power Technology</td>
+                                <td>Advanced Power Management Configuration</td>
+                                <td></td>
+                                <td>电源技术</td>
+                            </tr>
+                            <tr>
+                                <td>Energy Performance Tuning</td>
+                                <td>Advanced Power Management Configuration</td>
+                                <td></td>
+                                <td>能源性能调节</td>
+                            </tr>
+                            <tr>
+                                <td>Energy Performance BIAS setting</td>
+                                <td>Advanced Power Management Configuration</td>
+                                <td><strong>[Performance]</strong></td>
+                                <td><strong>设置为性能模式</strong></td>
+                            </tr>
+                            <tr>
+                                <td>Energy Efficient Turbo</td>
+                                <td>Advanced Power Management Configuration</td>
+                                <td>[Enable]</td>
+                                <td>启用能效Turbo</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <div class="note">
+                        <p><strong>BIOS路径示例：</strong></p>
+                        <p>Advanced → CPU configuration → Advanced Power management Configuration → Energy Performance BIAS setting → [Performance]</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="document-section">
+                <h2 class="section-title">通用注意事项</h2>
+                
+                <div class="warning">
+                    <p><strong>重要提醒：</strong></p>
+                    <ul class="content-list">
+                        <li>开启高性能模式会增加服务器功耗和发热量，请确保机房散热系统正常工作</li>
+                        <li>部分老型号服务器可能不支持高性能模式，或选项名称略有不同</li>
+                        <li>设置完成后建议运行压力测试，确保系统稳定运行</li>
+                        <li>如遇到系统不稳定，可恢复默认设置或选择"Balanced"平衡模式</li>
+                    </ul>
+                </div>
+                
+                <div class="tip">
+                    <p><strong>性能验证：</strong>设置完成后，可以通过以下方法验证CPU高性能模式是否生效：</p>
+                    <ul class="content-list">
+                        <li>在操作系统中查看CPU频率（应接近或达到最大睿频）</li>
+                        <li>使用性能测试工具（如Stress-NG、Geekbench等）对比设置前后的性能差异</li>
+                        <li>监控服务器功耗，高性能模式下功耗会有明显上升</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="文档中心.html">返回文档中心</a>
+                <a href="#">关于我们</a>
+                <a href="#">隐私政策</a>
+                <a href="#">服务条款</a>
+                <a href="#">联系我们</a>
+                <a href="#">常见问题</a>
+            </div>
+            <p class="copyright">银工云文档中心 版权所有 保留所有权利 | CPU高性能模式指南 | 最后更新: 2023年11月</p>
+        </div>
+    </footer>
+
+    <script>
+        // 为导航链接添加平滑滚动效果
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.nav-quick-jump a');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    // 如果是外部链接，不处理平滑滚动
+                    if (this.getAttribute('href').includes('.html')) {
+                        return;
+                    }
+                    
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href').substring(1);
+                    const targetElement = document.getElementById(targetId);
+                    
+                    if (targetElement) {
+                        // 滚动到目标位置
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 100,
+                            behavior: 'smooth'
+                        });
+                        
+                        // 高亮目标部分
+                        targetElement.style.transition = 'background-color 0.5s';
+                        targetElement.style.backgroundColor = '#f0f7ff';
+                        setTimeout(() => {
+                            targetElement.style.backgroundColor = '';
+                        }, 1500);
+                    }
+                });
+            });
+            
+            // 为所有图片添加点击放大查看功能
+            const images = document.querySelectorAll('.bios-image');
+            images.forEach(img => {
+                img.style.cursor = 'pointer';
+                img.addEventListener('click', function() {
+                    const src = this.getAttribute('src');
+                    if (src) {
+                        window.open(src, '_blank');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>虚拟机-VMware使用指南 - 银工云文档中心</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --color-primary: #4272E1;
+            --color-secondary: #F7B733;
+            --color-light: #F5F7FA;
+            --color-dark: #333333;
+            --color-gray: #6C757D;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+        }
+        body {
+            background-color: #f5f7fa;
+            color: var(--color-dark);
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        /* 头部样式 */
+        header {
+            background: linear-gradient(135deg, var(--color-primary) 0%, #5a8bf0 100%);
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(66, 114, 225, 0.2);
+            position: relative;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        .logo-icon {
+            background-color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .logo-icon i {
+            font-size: 28px;
+            color: var(--color-primary);
+        }
+        .logo-text {
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        .logo-text span {
+            color: var(--color-secondary);
+        }
+        
+        /* 右上角导航按键样式 */
+        .header-nav {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            display: flex;
+            gap: 15px;
+            z-index: 100;
+        }
+        .nav-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            border: 2px solid transparent;
+        }
+        .nav-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+        .nav-btn:active {
+            transform: translateY(0);
+        }
+        .download-btn {
+            background-color: rgba(255, 255, 255, 0.9);
+            color: var(--color-primary);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+        .download-btn:hover {
+            background-color: white;
+            color: var(--color-primary);
+        }
+        .website-btn {
+            background-color: var(--color-secondary);
+            color: white;
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+        .website-btn:hover {
+            background-color: #F8A722;
+            color: white;
+        }
+        
+        .tagline {
+            font-size: 18px;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+        
+        /* 返回按钮 */
+        .back-btn {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            z-index: 100;
+        }
+        .back-btn a {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            background-color: rgba(255, 255, 255, 0.9);
+            color: var(--color-primary);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        .back-btn a:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            background-color: white;
+        }
+        
+        /* 左侧导航栏样式 */
+        .doc-nav-sidebar {
+            position: fixed;
+            left: 20px;
+            top: 150px;
+            width: 260px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+            z-index: 90;
+            padding: 20px 0;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+        .doc-nav-sidebar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .doc-nav-sidebar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        .doc-nav-sidebar::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 10px;
+        }
+        .nav-sidebar-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--color-primary);
+            padding: 0 20px 15px 20px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #eee;
+        }
+        .nav-quick-jump {
+            padding: 15px 20px 5px 20px;
+        }
+        .nav-quick-jump-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--color-dark);
+            margin-bottom: 10px;
+        }
+        .nav-quick-jump a {
+            display: block;
+            padding: 8px 15px;
+            margin-bottom: 8px;
+            background-color: #f0f7ff;
+            border-radius: 6px;
+            text-decoration: none;
+            color: var(--color-primary);
+            font-size: 14px;
+            transition: all 0.2s ease;
+        }
+        .nav-quick-jump a:hover {
+            background-color: #e1f0ff;
+            transform: translateX(5px);
+        }
+        
+        /* 文档内容区域样式 */
+        .document-content {
+            background-color: white;
+            border-radius: 16px;
+            padding: 50px;
+            margin: 40px auto 40px 300px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            max-width: 1000px;
+        }
+        
+        .document-title {
+            color: var(--color-primary);
+            font-size: 36px;
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid var(--color-secondary);
+        }
+        
+        .document-section {
+            margin-bottom: 50px;
+        }
+        
+        .section-title {
+            color: var(--color-primary);
+            font-size: 28px;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
+        }
+        
+        .subsection-title {
+            color: var(--color-dark);
+            font-size: 22px;
+            margin: 30px 0 20px 0;
+        }
+        
+        .content-text {
+            color: var(--color-dark);
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        
+        .content-list {
+            margin-left: 30px;
+            margin-bottom: 25px;
+        }
+        
+        .content-list li {
+            margin-bottom: 12px;
+            line-height: 1.7;
+        }
+        
+        .step-list {
+            margin-left: 20px;
+            margin-bottom: 25px;
+        }
+        
+        .step-list li {
+            margin-bottom: 15px;
+            line-height: 1.7;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px 15px;
+            text-align: left;
+        }
+        
+        th {
+            background-color: var(--color-primary);
+            color: white;
+            font-weight: 600;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        tr:hover {
+            background-color: #f1f7ff;
+        }
+        
+        .note {
+            background-color: #fff8e1;
+            border-left: 4px solid var(--color-secondary);
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .warning {
+            background-color: #ffebee;
+            border-left: 4px solid #f44336;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .tip {
+            background-color: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .vmware-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin: 20px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border: 1px solid #eee;
+        }
+        
+        .config-section {
+            background-color: #f9fafb;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            border-left: 5px solid var(--color-primary);
+        }
+        
+        /* 页脚 */
+        footer {
+            background-color: #1a1a2e;
+            color: #aaa;
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 60px;
+        }
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 25px;
+        }
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .footer-links a:hover {
+            color: white;
+        }
+        .copyright {
+            font-size: 14px;
+            color: #777;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 1200px) {
+            .doc-nav-sidebar {
+                position: relative;
+                left: 0;
+                top: 0;
+                width: 100%;
+                max-height: none;
+                margin-bottom: 30px;
+            }
+            .document-content {
+                margin-left: 20px;
+                margin-right: 20px;
+            }
+        }
+        @media (max-width: 768px) {
+            .header-nav, .back-btn {
+                position: static;
+                justify-content: center;
+                margin-top: 20px;
+                margin-bottom: 10px;
+            }
+            .back-btn {
+                margin-bottom: 20px;
+            }
+            .nav-btn, .back-btn a {
+                padding: 8px 16px;
+                font-size: 14px;
+            }
+            .document-content {
+                padding: 30px 20px;
+                margin: 20px;
+            }
+            .document-title {
+                font-size: 28px;
+            }
+            .section-title {
+                font-size: 22px;
+            }
+            .config-section {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 头部 -->
+    <header>
+        <div class="container">
+            <div class="back-btn">
+                <a href="文档中心.html">
+                    <i class="fas fa-arrow-left"></i> 返回文档中心
+                </a>
+            </div>
+            
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-server"></i>
+                </div>
+                <div class="logo-text">
+                    虚拟机<span>VMware</span>使用指南
+                </div>
+            </div>
+            
+            <!-- 右上角导航按键 -->
+            <div class="header-nav">
+                <a href="https://nas.ygydata.com/" class="nav-btn download-btn">
+                    <i class="fas fa-download"></i> 下载中心
+                </a>
+                <a href="http://ygy.mng.mblyun.com/" class="nav-btn website-btn">
+                    <i class="fas fa-globe"></i> 官方网站
+                </a>
+            </div>
+            
+            <p class="tagline">虚拟机-VMware使用指南 - 在VMware虚拟化平台上运行银工云x86系统的完整教程</p>
+        </div>
+    </header>
+
+    <!-- 左侧导航栏 -->
+    <nav class="doc-nav-sidebar">
+        <div class="nav-sidebar-title">快速导航</div>
+        
+        <div class="nav-quick-jump">
+            <div class="nav-quick-jump-title">内容目录</div>
+            <a href="#config">配置说明</a>
+            <a href="#usage">使用说明</a>
+            <a href="#vmware-intro">虚拟机软件介绍</a>
+            <a href="#image-usage">镜像使用说明</a>
+            <a href="#appendix">其他操作方法</a>
+        </div>
+        
+        <div class="nav-quick-jump">
+            <div class="nav-quick-jump-title">相关文档</div>
+            <a href="文档中心.html">返回主文档</a>
+            <a href="cpu.html">CPU高性能模式</a>
+            <a href="磁盘格式化.html">磁盘格式化方法</a>
+        </div>
+    </nav>
+
+    <!-- 文档内容区域 -->
+    <div class="container">
+        <div class="document-content">
+            <h1 class="document-title">虚拟机-VMware使用指南</h1>
+            
+            <div class="tip">
+                <p><strong>重要提示：</strong>本指南详细介绍如何在VMware虚拟化平台上运行银工云x86系统。虚拟机方式允许您在现有计算机上创建虚拟环境运行银工云，不影响日常工作、娱乐等正常使用。</p>
+            </div>
+            
+            <div class="document-section">
+                <h2 class="section-title">x86常见问题解答与业务说明</h2>
+                
+                <div class="subsection-title" id="config">一、配置说明</div>
+                
+                <p class="content-text">根据带宽需求选择合适的硬件配置标准：</p>
+                
+                <table>
+                    <tr>
+                        <th>带宽区间</th>
+                        <th>最低标准</th>
+                        <th>推荐标准</th>
+                    </tr>
+                    <tr>
+                        <td rowspan="4">20-100Mbps</td>
+                        <td>CPU线程数≥4</td>
+                        <td>CPU线程数≥6</td>
+                    </tr>
+                    <tr>
+                        <td>运行内存≥4G</td>
+                        <td>运行内存≥6G</td>
+                    </tr>
+                    <tr>
+                        <td>系统盘容量≥30G</td>
+                        <td>系统盘容量≥50G</td>
+                    </tr>
+                    <tr>
+                        <td>数据盘容量≥200G</td>
+                        <td>数据盘容量≥300G</td>
+                    </tr>
+                    <tr>
+                        <td rowspan="4">100-300Mbps</td>
+                        <td>CPU线程数≥6</td>
+                        <td>CPU线程数≥8</td>
+                    </tr>
+                    <tr>
+                        <td>运行内存≥6G</td>
+                        <td>运行内存≥8G</td>
+                    </tr>
+                    <tr>
+                        <td>系统盘容量≥50G</td>
+                        <td>系统盘容量≥50G</td>
+                    </tr>
+                    <tr>
+                        <td>数据盘容量≥300G</td>
+                        <td>数据盘容量≥400G(固态)</td>
+                    </tr>
+                    <tr>
+                        <td rowspan="4">300-500Mbps</td>
+                        <td>CPU线程数≥12</td>
+                        <td>CPU线程数≥12</td>
+                    </tr>
+                    <tr>
+                        <td>运行内存≥8G</td>
+                        <td>运行内存≥12G</td>
+                    </tr>
+                    <tr>
+                        <td>系统盘容量≥50G</td>
+                        <td>系统盘容量≥50G</td>
+                    </tr>
+                    <tr>
+                        <td>数据盘容量≥600G(固态)</td>
+                        <td>数据盘容量≥600G(固态)</td>
+                    </tr>
+                    <tr>
+                        <td>500-1000Mbps</td>
+                        <td>CPU线程数≥16<br>运行内存≥16G<br>系统盘容量≥50G<br>数据盘容量≥1T(固态)</td>
+                        <td>CPU线程数≥24<br>运行内存≥24G<br>系统盘容量≥240G<br>数据盘容量≥1.5T(固态)</td>
+                    </tr>
+                </table>
+            </div>
+            
+            <div class="document-section">
+                <h2 class="section-title" id="usage">二、使用说明</h2>
+                
+                <p class="content-text">有两种使用银工云的方式：</p>
+                
+                <div class="config-section">
+                    <div class="subsection-title">物理机(推荐)</div>
+                    <p class="content-text">整台设备贡献，运行更稳定。查看指南：<a href="文档中心.html" target="_blank" style="color: var(--color-primary);">https://help.onethingcloud.com/1f8d/37ac</a></p>
+                </div>
+                
+                <div class="config-section">
+                    <div class="subsection-title">虚拟机</div>
+                    <p class="content-text">在原有电脑上安装一个虚拟电脑空间，不影响看剧、工作、游戏等日常使用。</p>
+                </div>
+            </div>
+            
+            <div class="document-section">
+                <h2 class="section-title" id="vmware-intro">一、虚拟机软件介绍</h2>
+                
+                <p class="content-text">为运行银工云x86系统，还需要安装虚拟机软件，然后将银工云x86系统(镜像)导入到虚拟机软件。</p>
+                
+                <div class="subsection-title">下载VMware Workstation Pro 17.5.2版本</div>
+                <p class="content-text">选择个人使用免许可证。</p>
+                <p class="content-text">备用下载链接：<a href="https://pan.xunlei.com/s/VOU_3yMCyV29Et7F1C_kLUtnA1?pwd=hg6w#" target="_blank" style="color: var(--color-primary);">https://pan.xunlei.com/s/VOU_3yMCyV29Et7F1C_kLUtnA1?pwd=hg6w#</a></p>
+                <p class="content-text">VMware-workstation-full-17.5.2-23775571.exe (618.3 MB)</p>
+                
+                
+            </div>
+            
+            <div class="document-section">
+                <h2 class="section-title" id="image-usage">二、镜像使用说明</h2>
+                
+                <div class="subsection-title">1、下载通用版ISO镜像</div>
+                <p class="content-text">下载地址：<a href="https://nas.ygydata.com/" target="_blank" style="color: var(--color-primary);">http://www.onethingcloud.com</a></p>
+                
+                <div class="subsection-title">2、新建虚拟机</div>
+                <img src="https://saas.bk-cdn01.com/t/428a9f10-9b8e-465d-99f6-59a74b796ed0/u/cf069c06-6bf8-4d5b-b296-f7889d05316e/1710083264591/1%E6%96%B0%E5%BB%BA%E8%99%9A%E6%8B%9F%E6%9C%BA.png" width="700" height="600">
+                <div class="subsection-title">2.1 进入虚拟机向导-选择光盘启动</div>
+                <p class="content-text">浏览之前下载好的ISO文件包位置并选中。</p>
+                
+                <div class="subsection-title">2.2 设置虚拟机信息</div>
+                <p class="content-text">名称可自定义，虚拟机存储位置注意要与数据盘分开，并放在分区剩余空间相对大一点的位置。</p>
+                
+                <div class="subsection-title">2.3 设置系统盘大小</div>
+                <p class="content-text">推荐系统盘设置120-240G之间，至少要大于50G。</p>
+                
+                <div class="subsection-title">2.4 设置CPU线程数及内存大小</div>
+                <p class="content-text">根据上方的配置说明表设置合适的CPU线程数和内存大小。</p>
+                
+                <div class="subsection-title">2.5 设置网络模式</div>
+                <p class="content-text">推荐选"桥接"物理网卡模式。</p>
+                <div class="note">
+                    <p><strong>注意：</strong>若是在单位网络或其他特定网络使用，则需要联系IT人员开通上网；或者继续使用"NAT"共用宿主机网络。</p>
+                </div>
+                
+                <div class="subsection-title">2.6 完成创建</div>
+                
+                <div class="subsection-title">3、删除VM 17版自带的ISO启动文件</div>
+                
+                <div class="subsection-title">4、添加数据盘</div>
+                
+                <p class="content-text">弹出磁盘类型对话框，我们勾选"SCSI(S)(推荐)"然后点击"下一步"。</p>
+                <p class="content-text">选择磁盘 - 您要使用哪个磁盘？</p>
+                <p class="content-text">弹出选择磁盘对话框，我们勾选"创建新虚拟磁盘(V)"，点击下一步，弹出指定磁盘容量对话框。</p>
+                
+                <div class="warning">
+                    <p><strong>重要提示：</strong>非专业用户请不要勾选"使用物理磁盘(适用于高级用户)(P)"，一旦勾选，银工云x86将直接使用物理磁盘并将磁盘格式化，故此物理盘上的所有数据将丢失。而选择"创建新虚拟磁盘(V)"不会对现有磁盘的数据造成损坏。</p>
+                </div>
+                
+                <p class="content-text">在"最大磁盘大小(GB)(S)"处输入数据盘大小，建议400GB以上(越大越好)。</p>
+                
+                <p class="content-text">回到"虚拟机设置"对话框，发现已经新建了一块硬盘，然后点击"确定"完成银工云x86硬件设置。</p>
+                
+                <div class="subsection-title">5、启动虚拟机</div>
+                
+                <div class="subsection-title">5.1 进入装机界面，默认安装</div>
+                
+                <table>
+                    <tr>
+                        <td colspan="3">x86-1.1.3</td>
+                    </tr>
+                    <tr>
+                        <td>开启此虚拟机 编辑虚拟机设置 升级此虚拟机</td>
+                        <td></td>
+                        <td rowspan="8"></td>
+                    </tr>
+                    <tr>
+                        <td>设备</td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>内存</td>
+                        <td>2GB</td>
+                    </tr>
+                    <tr>
+                        <td>处理器</td>
+                        <td>2</td>
+                    </tr>
+                    <tr>
+                        <td>硬盘(SCSI)</td>
+                        <td>20 GB</td>
+                    </tr>
+                    <tr>
+                        <td>硬盘2(SCSI)</td>
+                        <td>400 GB</td>
+                    </tr>
+                    <tr>
+                        <td>网络适配器</td>
+                        <td>桥接模式(自动)</td>
+                    </tr>
+                    <tr>
+                        <td>显示器</td>
+                        <td>自动检测</td>
+                    </tr>
+                </table>
+                
+                <div class="subsection-title">5.2 选择系统盘</div>
+                <p class="content-text">如果设备挂载了多块硬盘，在安装时需要手动选择一个硬盘用于安装系统，输入磁盘编号即可。</p>
+                
+                <div class="note">
+                    <p><strong>注：</strong>系统盘需≥50GB(推荐用128G或240G以上的磁盘单独做系统)，若只接1块硬盘或系统盘大于250G会提示是否缓存，推荐输入n不允许缓存。</p>
+                </div>
+                
+                <div class="warning">
+                    <p><strong>[!!请注意!!]</strong> 安装系统会格式化所有硬盘，一旦格式化将无法恢复其中的数据，若磁盘内有需要保留的资料，请提前备份好再接入。</p>
+                </div>
+                
+                <div class="subsection-title">5.3 开始安装过程</div>
+                <p class="content-text">开始安装系统到磁盘，安装时间与硬件配置相关，可能需要几分钟到半个小时，请耐心等待，期间不要关闭电源。</p>
+                
+                <div class="subsection-title">5.4 安装完成，虚拟机自动重启</div>
+                <p class="content-text">Installing miniupnpc(587/591)Installing lrzsz(588/591)Installing vconfig(589/591)Installing epel-release(590/591)Installing rootfiles(591/591)Performing post-installation setup tasks Installing boot loader Performing post-installation setup tasks Configuring installed system Writing network configuration Creating users Configuring addons Generating initramfs Running post-installation scripts anaconda]1:main</p>
+                
+                <div class="subsection-title">6、开机后进入向导模式</div>
+                
+                <div class="subsection-title">6.1 配置管理网卡/单线上网模式</div>
+                <p class="content-text">支持动态获取、静态IP、单线拨号等方式，请按自身网络需要选择单线/管理网卡模式。</p>
+                <div class="note">
+                    <p><strong>注意：</strong>选择网口前，要确保该网口已接入可通外网的线路；配置完成后会测ping，若网络不通则会重新返回配置网卡页面。</p>
+                </div>
+                
+                <p class="content-text">网络配置完成后，自动测ping。</p>
+                
+                <div class="subsection-title">7.2 登录/注册账号</div>
+                <p class="content-text">后续步骤需登录账号完成，因此需输入手机号及同意相关服务协议信息。</p>
+                
+                <div class="subsection-title">7.3 激活或迁移旧设备SN</div>
+                <p class="content-text">选择[激活或迁移]旧设备信息。</p>
+                <div class="note">
+                    <p><strong>PS：</strong>若设备没有自动绑定至APP，可点击[app-右上角"+"]</p>
+                </div>
+                
+                <div class="subsection-title">7.4 安装完成</div>
+                <p class="content-text">显示"小黑屏"页面即代表完成了。</p>
+            </div>
+            
+            <div class="document-section">
+                <h2 class="section-title" id="appendix">其他操作方法附录</h2>
+                
+                <div class="subsection-title">1、更改网络适配器模式</div>
+                <p class="content-text">默认情况下使用NAT方式联网。如果设备无法使用桥接模式获取IP地址(IPAddress栏的地址为空)，或能获取到IP地址但是无法正常连接互联网，可尝试修改网络适配器为NAT模式。</p>
+                
+                <table>
+                    <tr>
+                        <td>网络适配器</td>
+                        <td>桥接模式(自动)</td>
+                    </tr>
+                </table>
+                
+                <p class="content-text">确保虚拟机在关机状态下，然后点击"编辑虚拟机设置"。</p>
+                
+                <p class="content-text">弹出虚拟机设置窗口，选择"网络适配器"，然后再右侧窗口中修改网络连接模式为"NAT模式(N)"，然后点击"确定"，再重新启动虚拟机。</p>
+                
+                <div class="note">
+                    <p><strong>注意事项：</strong>桥接模式在某些受限的网络下可能无法正常联网，比如公司内部网络需要MAC地址登记，联网需要管理员授权，设备需要登录账户才能联网，或者有防火墙限制等。在这种情况下可尝试使用NAT模式。</p>
+                </div>
+                
+                <div class="subsection-title">2、最小化</div>
+                <p class="content-text">可按照如下步骤将装有银工云x86的虚拟机窗口最小化后放入Windows。</p>
+                
+                <p class="content-text">确保选中x86标签页，点击窗口右上角的关闭标签。</p>
+                
+                <p class="content-text">点击"在后台运行(B)"，关闭窗口，自动将银工云x86放入后台运行。</p>
+                
+                <p class="content-text">可通过如下方法查看银工云x86的后台运行状态，双击5所示的图标即可将银工云x86的窗口还原。</p>
+                
+                <div class="subsection-title">3、磁盘扩展</div>
+                <p class="content-text">当x86的数据盘空间不够用时，可按照如下操作步骤扩展数据盘的存储空间或者添加一个新的数据盘。</p>
+                
+                <p class="content-text">选中要扩展的数据盘，然后点击"扩展(E)"按钮。</p>
+                
+                <p class="content-text">输入扩展到的磁盘大小，注意，只能扩大不能缩小。然后点击"扩展(E)"。</p>
+                
+                <p class="content-text">点击"确定"。</p>
+                
+                <p class="content-text">回到硬件添加向导页，发现数据盘已经扩展到500GB了。点击"确定"完成设置。</p>
+            </div>
+            
+            <div class="tip">
+                <p><strong>使用提示：</strong>虚拟机方式运行银工云x86系统时，请确保宿主计算机有足够的资源分配给虚拟机，包括CPU、内存和存储空间。同时，保持宿主计算机的稳定运行，避免频繁重启或关机，以确保银工云服务的连续性。</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="文档中心.html">返回文档中心</a>
+                <a href="#">关于我们</a>
+                <a href="#">隐私政策</a>
+                <a href="#">服务条款</a>
+                <a href="#">联系我们</a>
+                <a href="#">常见问题</a>
+            </div>
+            <p class="copyright">银工云文档中心 版权所有 保留所有权利 | 虚拟机-VMware使用指南 | 最后更新: 2023年11月</p>
+        </div>
+    </footer>
+
+    <script>
+        // 为导航链接添加平滑滚动效果
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.nav-quick-jump a');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    // 如果是外部链接，不处理平滑滚动
+                    if (this.getAttribute('href').includes('.html')) {
+                        return;
+                    }
+                    
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href').substring(1);
+                    const targetElement = document.getElementById(targetId);
+                    
+                    if (targetElement) {
+                        // 滚动到目标位置
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 100,
+                            behavior: 'smooth'
+                        });
+                        
+                        // 高亮目标部分
+                        targetElement.style.transition = 'background-color 0.5s';
+                        targetElement.style.backgroundColor = '#f0f7ff';
+                        setTimeout(() => {
+                            targetElement.style.backgroundColor = '';
+                        }, 1500);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
